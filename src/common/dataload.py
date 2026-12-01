@@ -21,13 +21,21 @@ class DataLoader:
                 lines = [line.strip() for line in lines]
             return lines
 
-    def readlines_int(self) -> list[list[int]]:
+    def readlines_ints(self) -> list[list[int]]:
         result: list[list[int]] = list()
         with open(self.filepath, "r") as fp:
             lines = fp.readlines()
             for line in lines:
                 integers = [int(x) for x in line.split()]
                 result.append(integers)
+        return result
+
+    def readlines_int(self) -> list[int]:
+        result: list[int] = list()
+        with open(self.filepath, "r") as fp:
+            lines = fp.readlines()
+            for line in lines:
+                result.append(int(line))
         return result
 
     def read(self) -> str:
